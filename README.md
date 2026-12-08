@@ -69,22 +69,32 @@
   <img src="./assets/project-anx.svg" width="49%" alt="ANX Fashion — luxury e-commerce platform built with Laravel, PHP, MySQL, Tailwind and Alpine.js" />
 </picture></a>
 
-<a href="https://github.com/preamshah/pre-portfolio"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=preamshah&repo=pre-portfolio&bg_color=00000000&title_color=0891B2&text_color=1F2937&icon_color=7C3AED&border_color=D0D7E2&border_radius=16&description_lines_count=2" />
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=preamshah&repo=pre-portfolio&bg_color=00000000&title_color=00E5FF&text_color=E5E7EB&icon_color=8B5CF6&border_color=2D3548&border_radius=16&description_lines_count=2" width="49%" alt="pre-portfolio repository card" />
-</picture></a>
-<a href="https://github.com/preamshah/image-compressor"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=preamshah&repo=image-compressor&bg_color=00000000&title_color=0891B2&text_color=1F2937&icon_color=7C3AED&border_color=D0D7E2&border_radius=16&description_lines_count=2" />
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=preamshah&repo=image-compressor&bg_color=00000000&title_color=00E5FF&text_color=E5E7EB&icon_color=8B5CF6&border_color=2D3548&border_radius=16&description_lines_count=2" width="49%" alt="image-compressor repository card" />
-</picture></a>
-<a href="https://github.com/preamshah/laboratry-webpages"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=preamshah&repo=laboratry-webpages&bg_color=00000000&title_color=0891B2&text_color=1F2937&icon_color=7C3AED&border_color=D0D7E2&border_radius=16&description_lines_count=2" />
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=preamshah&repo=laboratry-webpages&bg_color=00000000&title_color=00E5FF&text_color=E5E7EB&icon_color=8B5CF6&border_color=2D3548&border_radius=16&description_lines_count=2" width="49%" alt="laboratry-webpages repository card" />
-</picture></a>
-<a href="https://github.com/preamshah/construction-site"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=preamshah&repo=construction-site&bg_color=00000000&title_color=0891B2&text_color=1F2937&icon_color=7C3AED&border_color=D0D7E2&border_radius=16&description_lines_count=2" />
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=preamshah&repo=construction-site&bg_color=00000000&title_color=00E5FF&text_color=E5E7EB&icon_color=8B5CF6&border_color=2D3548&border_radius=16&description_lines_count=2" width="49%" alt="construction-site repository card" />
-</picture></a>
+<table>
+  <thead>
+    <tr>
+      <th>Project</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🧑‍💻 <a href="https://github.com/preamshah/pre-portfolio"><b>pre-portfolio</b></a></td>
+      <td>Personal portfolio and engineering journal, live at preamshah.com.</td>
+    </tr>
+    <tr>
+      <td>🗜️ <a href="https://github.com/preamshah/image-compressor"><b>image-compressor</b></a></td>
+      <td>Privacy-focused JPG, PNG and WebP compressor that runs entirely in the browser.</td>
+    </tr>
+    <tr>
+      <td>🧪 <a href="https://github.com/preamshah/laboratry-webpages"><b>laboratry-webpages</b></a></td>
+      <td>Responsive website for Mahi Pathology Lab in Janakpur, Nepal.</td>
+    </tr>
+    <tr>
+      <td>🏗️ <a href="https://github.com/preamshah/construction-site"><b>construction-site</b></a></td>
+      <td>Responsive website for a construction and engineering consultancy.</td>
+    </tr>
+  </tbody>
+</table>
 
 <br /><br />
 
@@ -95,33 +105,16 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=preamshah&show_icons=true&include_all_commits=true&count_private=true&bg_color=00000000&title_color=0891B2&text_color=1F2937&icon_color=7C3AED&ring_color=DB2777&border_color=D0D7E2&border_radius=16" />
-  <img height="175" src="https://github-readme-stats.vercel.app/api?username=preamshah&show_icons=true&include_all_commits=true&count_private=true&bg_color=00000000&title_color=00E5FF&text_color=E5E7EB&icon_color=8B5CF6&ring_color=EC4899&border_color=2D3548&border_radius=16" alt="Pream Shah's GitHub stats" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=preamshah&layout=compact&langs_count=8&bg_color=00000000&title_color=0891B2&text_color=1F2937&border_color=D0D7E2&border_radius=16" />
-  <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=preamshah&layout=compact&langs_count=8&bg_color=00000000&title_color=00E5FF&text_color=E5E7EB&border_color=2D3548&border_radius=16" alt="Pream Shah's most used languages" />
-</picture>
-
-<picture>
   <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=preamshah&background=00000000&border=D0D7E2&stroke=D0D7E2&ring=7C3AED&fire=DB2777&currStreakNum=0891B2&currStreakLabel=0891B2&sideNums=1F2937&sideLabels=475569&dates=64748B&border_radius=16" />
   <img src="https://streak-stats.demolab.com?user=preamshah&background=00000000&border=2D3548&stroke=2D3548&ring=8B5CF6&fire=EC4899&currStreakNum=00E5FF&currStreakLabel=00E5FF&sideNums=E5E7EB&sideLabels=9CA3AF&dates=9CA3AF&border_radius=16" alt="Pream Shah's contribution streak" />
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=preamshah&bg_color=00000000&color=475569&title_color=0891B2&line=7C3AED&point=DB2777&area=true&area_color=0891B2&hide_border=true&radius=16" />
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=preamshah&bg_color=00000000&color=9CA3AF&title_color=00E5FF&line=8B5CF6&point=EC4899&area=true&area_color=00E5FF&hide_border=true&radius=16" width="100%" alt="Pream Shah's contribution activity graph" />
-</picture>
+<br /><br />
 
 <!-- ─────────────── 04 · ACHIEVEMENTS ─────────────── -->
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-achievements-light.svg" />
   <img src="./assets/header-achievements.svg" width="100%" alt="04 — Achievements" />
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-trophy.vercel.app/?username=preamshah&theme=flat&no-frame=true&no-bg=true&margin-w=8&row=1&column=6" />
-  <img src="https://github-profile-trophy.vercel.app/?username=preamshah&theme=dracula&no-frame=true&no-bg=true&margin-w=8&row=1&column=6" width="100%" alt="Pream Shah's GitHub trophies" />
 </picture>
 
 <a href="https://www.hackerrank.com/certificates/b3176f305f3f"><img src="https://img.shields.io/badge/HackerRank-JavaScript-8B5CF6?style=flat-square&logo=hackerrank&logoColor=white&labelColor=111827" alt="HackerRank JavaScript certificate" /></a>
