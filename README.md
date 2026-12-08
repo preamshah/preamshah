@@ -70,30 +70,33 @@
 </picture></a>
 
 <table>
-  <thead>
-    <tr>
-      <th>Project</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>🧑‍💻 <a href="https://github.com/preamshah/pre-portfolio"><b>pre-portfolio</b></a></td>
-      <td>Personal portfolio and engineering journal, live at preamshah.com.</td>
-    </tr>
-    <tr>
-      <td>🗜️ <a href="https://github.com/preamshah/image-compressor"><b>image-compressor</b></a></td>
-      <td>Privacy-focused JPG, PNG and WebP compressor that runs entirely in the browser.</td>
-    </tr>
-    <tr>
-      <td>🧪 <a href="https://github.com/preamshah/laboratry-webpages"><b>laboratry-webpages</b></a></td>
-      <td>Responsive website for Mahi Pathology Lab in Janakpur, Nepal.</td>
-    </tr>
-    <tr>
-      <td>🏗️ <a href="https://github.com/preamshah/construction-site"><b>construction-site</b></a></td>
-      <td>Responsive website for a construction and engineering consultancy.</td>
-    </tr>
-  </tbody>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://preamshah.com"><img src="./assets/projects/pre-portfolio.svg" width="100%" alt="Pream Shah — Portfolio: personal portfolio and engineering journal, built with HTML and CSS" /></a>
+      <br />
+      <a href="https://preamshah.com"><img src="https://img.shields.io/badge/Live_Demo-8B5CF6?style=flat-square&logo=googlechrome&logoColor=white" alt="Live demo of Pream Shah — Portfolio" /></a>
+      <a href="https://github.com/preamshah/pre-portfolio"><img src="https://img.shields.io/badge/Source_Code-0A0E1A?style=flat-square&logo=github&logoColor=00E5FF" alt="Source code of Pream Shah — Portfolio" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://github.com/preamshah/image-compressor"><img src="./assets/projects/image-compressor.svg" width="100%" alt="Image Compressor: privacy-first JPG, PNG and WebP compression in the browser, built with JavaScript and the Canvas API" /></a>
+      <br />
+      <a href="https://github.com/preamshah/image-compressor"><img src="https://img.shields.io/badge/Source_Code-0A0E1A?style=flat-square&logo=github&logoColor=00E5FF" alt="Source code of Image Compressor" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://mahipathology.netlify.app"><img src="./assets/projects/laboratry-webpages.svg" width="100%" alt="Mahi Pathology Lab: responsive website for a pathology lab in Janakpur, Nepal, built with HTML, CSS and JavaScript" /></a>
+      <br />
+      <a href="https://mahipathology.netlify.app"><img src="https://img.shields.io/badge/Live_Demo-8B5CF6?style=flat-square&logo=googlechrome&logoColor=white" alt="Live demo of Mahi Pathology Lab" /></a>
+      <a href="https://github.com/preamshah/laboratry-webpages"><img src="https://img.shields.io/badge/Source_Code-0A0E1A?style=flat-square&logo=github&logoColor=00E5FF" alt="Source code of Mahi Pathology Lab" /></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://anitaconstruction.netlify.app"><img src="./assets/projects/construction-site.svg" width="100%" alt="Construction and Engineering: responsive website for a construction and engineering consultancy, built with HTML, CSS and JavaScript" /></a>
+      <br />
+      <a href="https://anitaconstruction.netlify.app"><img src="https://img.shields.io/badge/Live_Demo-8B5CF6?style=flat-square&logo=googlechrome&logoColor=white" alt="Live demo of Construction and Engineering" /></a>
+      <a href="https://github.com/preamshah/construction-site"><img src="https://img.shields.io/badge/Source_Code-0A0E1A?style=flat-square&logo=github&logoColor=00E5FF" alt="Source code of Construction and Engineering" /></a>
+    </td>
+  </tr>
 </table>
 
 <br /><br />

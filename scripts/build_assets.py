@@ -566,9 +566,192 @@ def footer(t: dict) -> str:
     )
 
 
+# ── Project banners (assets/projects/*.svg) ─────────────────────────────
+# Self-contained dark cards (own background), so one file works in both GitHub themes.
+BANNERS = [
+    dict(slug="pre-portfolio", num="01", title=["Pream Shah –", "Portfolio"],
+         tagline="Personal portfolio & engineering journal", tags=["HTML", "CSS"],
+         url="https://preamshah.com", live=True, accent="#8B5CF6", accent2="#00E5FF", art="portfolio"),
+    dict(slug="image-compressor", num="02", title=["Image Compressor"],
+         tagline="Privacy-first JPG, PNG & WebP compression, 100% in the browser",
+         tags=["JavaScript", "Canvas API", "HTML", "CSS"],
+         url="github.com/preamshah/image-compressor", live=False, accent="#00E5FF", accent2="#8B5CF6", art="compressor"),
+    dict(slug="laboratry-webpages", num="03", title=["Mahi Pathology Lab"],
+         tagline="Responsive website for a pathology lab in Janakpur, Nepal",
+         tags=["HTML", "CSS", "JavaScript"],
+         url="https://mahipathology.netlify.app", live=True, accent="#2DD4BF", accent2="#00E5FF", art="lab"),
+    dict(slug="construction-site", num="04", title=["Construction &", "Engineering"],
+         tagline="Responsive website for a construction & engineering consultancy",
+         tags=["HTML", "CSS", "JavaScript"],
+         url="https://anitaconstruction.netlify.app", live=True, accent="#F59E0B", accent2="#8B5CF6", art="construction"),
+]
+
+
+def art_portfolio(t: dict, a: str, b: str) -> str:
+    lines = [(0, 120, a), (1, 150, b), (2, 96, t["text"]), (2, 130, b), (1, 70, a), (0, 40, t["text"])]
+    code = "".join(
+        f'<rect x="{490 + ind * 16}" y="{252 + i * 17}" width="{w}" height="7" rx="3.5" fill="{c}" opacity="0.75"/>'
+        for i, (ind, w, c) in enumerate(lines)
+    )
+    return (
+        mini_glass(t, 470, 112, 262, 248, 14)
+        + "".join(f'<circle cx="{488 + i * 14}" cy="130" r="4" fill="{t["muted"]}" opacity="0.6"/>' for i in range(3))
+        + f'<line x1="470" y1="146" x2="732" y2="146" stroke="#FFFFFF" stroke-opacity="0.12"/>'
+        + f'<clipPath id="av"><circle cx="522" cy="196" r="30"/></clipPath>'
+        + f'<circle cx="522" cy="196" r="30" fill="{a}" fill-opacity="0.18" stroke="{a}" stroke-width="1.5"/>'
+        + f'<g clip-path="url(#av)" fill="{a}"><circle cx="522" cy="188" r="11"/><ellipse cx="522" cy="222" rx="21" ry="15"/></g>'
+        + f'<rect x="566" y="182" width="124" height="10" rx="5" fill="{t["text"]}" opacity="0.85"/>'
+        + f'<rect x="566" y="201" width="84" height="8" rx="4" fill="{b}" opacity="0.7"/>'
+        + code
+        + f'<rect x="{490 + 40 + 6}" y="{252 + 5 * 17 - 3}" width="7" height="13" rx="1.5" fill="{b}">{blink()}</rect>'
+    )
+
+
+def art_compressor(t: dict, a: str, b: str) -> str:
+    def picture(x, y, w, h, col):
+        return (
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{w * 0.09:.0f}" fill="{col}" fill-opacity="0.12" stroke="{col}" stroke-width="1.6"/>'
+            f'<circle cx="{x + w * 0.72:.0f}" cy="{y + h * 0.3:.0f}" r="{w * 0.08:.0f}" fill="{col}"/>'
+            f'<path d="M{x + w * 0.08:.0f} {y + h * 0.88:.0f} L{x + w * 0.38:.0f} {y + h * 0.45:.0f} L{x + w * 0.58:.0f} {y + h * 0.7:.0f} '
+            f'L{x + w * 0.72:.0f} {y + h * 0.55:.0f} L{x + w * 0.92:.0f} {y + h * 0.88:.0f} Z" fill="{col}" fill-opacity="0.55"/>'
+        )
+    return (
+        picture(470, 140, 144, 114, b)
+        + f'<text x="542" y="278" text-anchor="middle" class="mono" font-size="12" fill="{t["muted"]}">2.4 MB</text>'
+        + f'<line x1="628" y1="197" x2="660" y2="197" stroke="{a}" stroke-width="2" stroke-dasharray="4 5">'
+        f'<animate attributeName="stroke-dashoffset" values="9;0" dur="0.8s" repeatCount="indefinite"/></line>'
+        + f'<path d="M658 190 L668 197 L658 204" fill="none" stroke="{a}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        + picture(676, 171, 64, 51, a)
+        + f'<text x="708" y="244" text-anchor="middle" class="mono" font-size="12" fill="{t["muted"]}">720 KB</text>'
+        + f'<g filter="url(#glow)"><rect x="670" y="128" width="76" height="28" rx="14" fill="{a}">'
+        f'<animate attributeName="opacity" values="0.85;1;0.85" dur="3s" repeatCount="indefinite"/></rect></g>'
+        + f'<text x="708" y="147" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="{t["bg0"]}">−70%</text>'
+        + f'<path d="M534 322 v-7 a8 8 0 0 1 16 0 v7" fill="none" stroke="{a}" stroke-width="2"/>'
+        + f'<rect x="528" y="321" width="28" height="22" rx="5" fill="{a}" fill-opacity="0.2" stroke="{a}" stroke-width="1.6"/>'
+        + f'<circle cx="542" cy="331" r="2.6" fill="{a}"/>'
+        + f'<text x="568" y="337" class="mono" font-size="12" fill="{t["muted"]}">on-device · no uploads</text>'
+    )
+
+
+def art_lab(t: dict, a: str, b: str) -> str:
+    bubbles = "".join(
+        f'<circle cx="{cx}" cy="318" r="{r}" fill="{a}" opacity="0.8">'
+        f'<animate attributeName="cy" values="322;286" dur="{d}s" begin="{bg}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0;0.9;0" dur="{d}s" begin="{bg}s" repeatCount="indefinite"/></circle>'
+        for cx, r, d, bg in ((540, 4, 2.6, 0), (562, 3, 3.1, 0.8), (580, 4.5, 2.8, 1.5))
+    )
+    return (
+        f'<circle cx="694" cy="150" r="34" fill="{a}" fill-opacity="0.14" stroke="{a}" stroke-width="1.6"/>'
+        + f'<g fill="{a}"><rect x="686" y="130" width="16" height="40" rx="3"/><rect x="674" y="142" width="40" height="16" rx="3"/></g>'
+        + f'<path d="M545 160 V212 L506 316 Q502 332 518 332 H602 Q618 332 614 316 L575 212 V160" fill="{a}" fill-opacity="0.06" stroke="{t["text"]}" stroke-opacity="0.75" stroke-width="2" stroke-linejoin="round"/>'
+        + f'<path d="M522 276 H598 L614 316 Q618 332 602 332 H518 Q502 332 506 316 Z" fill="{a}" fill-opacity="0.4"/>'
+        + f'<line x1="536" y1="160" x2="584" y2="160" stroke="{t["text"]}" stroke-opacity="0.75" stroke-width="2.4" stroke-linecap="round"/>'
+        + bubbles
+        + f'<rect x="648" y="214" width="28" height="120" rx="14" fill="{b}" fill-opacity="0.06" stroke="{t["text"]}" stroke-opacity="0.75" stroke-width="2"/>'
+        + f'<path d="M651 274 H673 V320 a11 11 0 0 1 -22 0 Z" fill="{b}" fill-opacity="0.55"/>'
+        + f'<rect x="642" y="208" width="40" height="7" rx="3.5" fill="{t["text"]}" opacity="0.75"/>'
+        + f'<path d="M696 300 H710 L716 286 L724 318 L730 300 H742" fill="none" stroke="{a}" stroke-width="2" '
+        f'stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" filter="url(#glow)">'
+        f'<animate attributeName="stroke-dashoffset" values="100;0;0;-100" keyTimes="0;0.4;0.7;1" dur="3s" repeatCount="indefinite"/></path>'
+    )
+
+
+def art_construction(t: dict, a: str, b: str) -> str:
+    windows = "".join(
+        f'<rect x="{492 + c * 30}" y="{248 + r * 26}" width="16" height="14" rx="2" fill="{b}" fill-opacity="0.25" stroke="{b}" stroke-opacity="0.7"/>'
+        for r in range(4) for c in range(3)
+    )
+    lattice = "".join(
+        f'<line x1="{640 if i % 2 == 0 else 656}" y1="{150 + i * 21}" x2="{656 if i % 2 == 0 else 640}" y2="{150 + (i + 1) * 21}"/>'
+        for i in range(10)
+    )
+    jib = "".join(
+        f'<line x1="{600 + i * 14}" y1="{140 if i % 2 == 0 else 152}" x2="{600 + (i + 1) * 14}" y2="{152 if i % 2 == 0 else 140}"/>'
+        for i in range(10)
+    )
+    return (
+        f'<pattern id="bp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="{b}" stroke-opacity="0.22"/></pattern>'
+        + f'<rect x="460" y="104" width="284" height="268" rx="12" fill="url(#bp)"/>'
+        + f'<g stroke="{t["muted"]}" stroke-width="1"><line x1="478" y1="220" x2="582" y2="220"/><line x1="478" y1="215" x2="478" y2="225"/><line x1="582" y1="215" x2="582" y2="225"/></g>'
+        + f'<text x="530" y="212" text-anchor="middle" class="mono" font-size="11" fill="{t["muted"]}">18.0 m</text>'
+        + f'<rect x="478" y="232" width="104" height="128" rx="3" fill="{b}" fill-opacity="0.08" stroke="{b}" stroke-width="1.6"/>'
+        + windows
+        + f'<g stroke="{a}" stroke-width="2" stroke-linecap="round"><line x1="640" y1="140" x2="640" y2="360"/><line x1="656" y1="140" x2="656" y2="360"/></g>'
+        + f'<g stroke="{a}" stroke-width="1.2" opacity="0.8">{lattice}{jib}</g>'
+        + f'<g stroke="{a}" stroke-width="2" stroke-linecap="round"><line x1="586" y1="140" x2="740" y2="140"/><line x1="586" y1="152" x2="740" y2="152"/>'
+        f'<path d="M640 140 L648 116 L656 140" fill="none"/><line x1="648" y1="116" x2="740" y2="140" stroke-width="1"/><line x1="648" y1="116" x2="590" y2="140" stroke-width="1"/></g>'
+        + f'<rect x="588" y="154" width="24" height="16" rx="2" fill="{a}" fill-opacity="0.7"/>'
+        + f'<g><animateTransform attributeName="transform" type="rotate" values="-3 716 152;3 716 152;-3 716 152" dur="5s" repeatCount="indefinite"/>'
+        f'<line x1="716" y1="152" x2="716" y2="226" stroke="{t["text"]}" stroke-opacity="0.7" stroke-width="1.4"/>'
+        f'<path d="M716 226 v8 a5 5 0 1 1 -6 5" fill="none" stroke="{t["text"]}" stroke-opacity="0.8" stroke-width="1.8"/>'
+        f'<rect x="698" y="244" width="36" height="9" rx="2" fill="{a}" fill-opacity="0.75"/></g>'
+        + f'<line x1="468" y1="360" x2="740" y2="360" stroke="{t["muted"]}" stroke-width="1.4"/>'
+    )
+
+
+ARTS = {"portfolio": art_portfolio, "compressor": art_compressor, "lab": art_lab, "construction": art_construction}
+
+
+def banner(spec: dict) -> str:
+    W, H = 800, 420
+    a, b = spec["accent"], spec["accent2"]
+    t = {**theme("dark"), "cyan": a, "violet": b, "pink": a}
+    scene = (
+        f'<g id="scene">{blobs(t, [(160, 110, 130, "cyan", 40, 15), (660, 330, 150, "violet", -40, 18)])}'
+        f"{traces(t, W, H, seed=len(spec['slug']) * 7, n=12, pulses=2)}</g>"
+    )
+    p = (28, 28, 744, 364, 20)
+    title_y = [176 + i * 42 for i in range(len(spec["title"]))]
+    title = "".join(
+        f'<text x="60" y="{y}" class="sans" font-size="34" font-weight="700" fill="{t["text"]}">{escape(line)}</text>'
+        for y, line in zip(title_y, spec["title"])
+    )
+    tag_y0 = title_y[-1] + 34
+    tagline = "".join(
+        f'<text x="60" y="{tag_y0 + i * 23}" class="sans" font-size="16" fill="{t["muted"]}">{escape(line)}</text>'
+        for i, line in enumerate(textwrap.wrap(spec["tagline"], 38))
+    )
+    cx, pills = 60, ""
+    for tag in spec["tags"]:
+        w = len(tag) * 7.6 + 24
+        pills += (
+            f'<rect x="{cx}" y="318" width="{w:.0f}" height="26" rx="13" fill="{a}" fill-opacity="0.14" stroke="{a}" stroke-opacity="0.5"/>'
+            f'<text x="{cx + w / 2:.0f}" y="335.5" text-anchor="middle" class="mono" font-size="12" fill="{t["text"]}">{escape(tag)}</text>'
+        )
+        cx += w + 8
+    status = (
+        f'<circle cx="676" cy="58" r="4" fill="{t["ok"]}">{blink(2)}</circle>'
+        f'<text x="744" y="62.5" text-anchor="end" class="mono" font-size="12" fill="{t["muted"]}">live</text>'
+        if spec["live"] else
+        f'<text x="744" y="62.5" text-anchor="end" class="mono" font-size="12" fill="{t["muted"]}">◆ open source</text>'
+    )
+    name = " ".join(spec["title"]).replace("– ", "— ")
+    return (
+        svg_open(W, H, f"{name} — {spec['tagline']}", f"Project banner for {spec['slug']}. Built with {', '.join(spec['tags'])}.")
+        + defs(t, blur=60)
+        + f'<rect width="{W}" height="{H}" rx="24" fill="url(#bg)"/>'
+        + f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="24"/></clipPath><g clip-path="url(#frame)">'
+        + scene + glass(t, *p, pid="panel")
+        + traffic_lights(56, 58)
+        + f'<rect x="124" y="45" width="{len(spec["url"]) * 7.4 + 36:.0f}" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>'
+        + f'<text x="142" y="62.5" class="mono" font-size="12" fill="{t["muted"]}">{escape(spec["url"])}</text>'
+        + status
+        + f'<line x1="28" y1="86" x2="772" y2="86" stroke="#FFFFFF" stroke-opacity="0.12"/>'
+        + f'<text x="60" y="128" class="mono" font-size="13" fill="{a}">// {spec["num"]} · project</text>'
+        + title + tagline + pills
+        + ARTS[spec["art"]](t, a, b)
+        + "</g></svg>"
+    )
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
+    (OUT / "projects").mkdir(exist_ok=True)
     written = []
+    for spec in BANNERS:
+        path = OUT / "projects" / f"{spec['slug']}.svg"
+        path.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + banner(spec) + "\n", encoding="utf-8")
+        written.append(path.name)
     for mode in ("dark", "light"):
         t = theme(mode)
         suffix = "" if mode == "dark" else "-light"
